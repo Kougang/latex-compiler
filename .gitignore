@@ -1,0 +1,8 @@
+worker/node_modules/
+
+.env
+# Logs
+compilation.log
+*.log
+logs/
+*.aux

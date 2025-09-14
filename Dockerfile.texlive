@@ -1,0 +1,19 @@
+FROM texlive/texlive:latest
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    nodejs \
+    npm \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copier les fichiers package d'abord (pour mieux utiliser le cache Docker)
+COPY worker/package*.json ./
+
+# Installer les dépendances Node.js
+RUN npm install
+
+# Copier le reste des fichiers du worker
+COPY worker/ ./
+
+CMD ["node", "worker.js"]
